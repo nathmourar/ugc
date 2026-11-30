@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Nathalia Moura | Portfólio UGC</title>
+<meta name="description" content="Portfólio de Nathalia Moura, UGC Creator de skincare, tech, cabelo, maquiagem, moda e bem-estar. Roteiro, vídeo e edição para marcas.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Serif+Display:ital@0;1&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Paleta: Plum Noir, Ameixa, Lilac Blush, Off-white rosado, Cinza taupe, Marrom frio */
+  --noir:#351E28;
+  --ameixa:#462639;
+  --blush:#E0C7D7;
+  --linho:#F5EEF2;
+  --linho-escuro:#EBDDE5;
+  --taupe:#918C8F;
+  --marrom:#6C5048;
+  --branco:#FFFBFD;
+  --tinta:#351E28;
+  --tinta-suave:#6C5048;
+  --sombra:0 10px 30px rgba(53,30,40,.14);
+  --sombra-forte:0 18px 45px rgba(53,30,40,.24);
+  --raio:18px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  font-family:'Outfit',sans-serif;
+  font-weight:300;
+  font-size:16px;
+  line-height:1.65;
+  color:var(--tinta);
+  background-color:var(--linho);
+  /* textura de linho feita só com CSS */
+  background-image:
+    repeating-linear-gradient(0deg,rgba(108,80,72,.04) 0 1px,transparent 1px 3px),
+    repeating-linear-gradient(90deg,rgba(108,80,72,.04) 0 1px,transparent 1px 3px),
+    radial-gradient(circle at 20% 10%,rgba(255,255,255,.6),transparent 45%);
+  overflow-x:hidden;
+}
+::selection{background:var(--blush);color:var(--noir)}
+img,svg{max-width:100%}
+h1,h2,h3{font-family:'DM Serif Display',serif;font-weight:400;line-height:1.1;margin:0}
+h2{font-size:clamp(2rem,6vw,3.2rem)}
+em{font-style:italic;color:var(--ameixa);background:linear-gradient(transparent 62%,var(--blush) 62%);padding:0 .08em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ameixa);outline-offset:3px;border-radius:6px}
+.pular{position:absolute;left:-999px;top:0;background:var(--noir);color:var(--linho);padding:10px 16px;z-index:400}
+.pular:focus{left:10px;top:10px}
+.container{width:min(1240px,100% - 32px);margin-inline:auto}
+section{position:relative;padding:72px 0}
+.legenda{font-family:'Caveat',cursive;font-weight:700;font-size:1.35rem;color:var(--marrom)}
+.titulo-secao{margin-bottom:36px}
+.titulo-secao .legenda{display:block;margin-bottom:6px}
+
+/* botões */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:14px 28px;border-radius:999px;border:2px solid var(--ameixa);
+  font:500 1rem 'Outfit',sans-serif;text-decoration:none;cursor:pointer;
+  transition:transform .2s,box-shadow .2s,background .2s,color .2s;
+}
+.btn-cheio{background:var(--ameixa);color:var(--linho)}
+.btn-cheio:hover{background:var(--noir)}
+.btn-vazado{background:transparent;color:var(--ameixa)}
+.btn-vazado:hover{background:rgba(70,38,57,.08)}
+
+/* menu */
+header.menu{
+  position:fixed;inset:0 0 auto 0;z-index:300;
+  background:rgba(245,238,242,.94);backdrop-filter:blur(8px);
+  border-bottom:1px solid rgba(53,30,40,.12);
+}
+.menu-linha{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+.logo{font-family:'DM Serif Display',serif;font-size:1.35rem;text-decoration:none;color:var(--noir);white-space:nowrap}
+.logo span{color:var(--ameixa);font-style:italic}
+nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0}
+nav a{text-decoration:none;font-size:.97rem;position:relative;padding:4px 0}
+nav a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--ameixa);transition:width .25s}
+nav a:hover::after{width:100%}
+.acoes{display:flex;align-items:center;gap:8px}
+.idioma{display:inline-flex;border:2px solid var(--ameixa);border-radius:999px;overflow:hidden}
+.idioma button{border:0;background:transparent;color:var(--ameixa);font:500 .85rem 'Outfit',sans-serif;padding:7px 13px;cursor:pointer;min-height:36px}
+.idioma button[aria-pressed="true"]{background:var(--ameixa);color:var(--linho)}
+.hamb{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer;padding:10px;border-radius:10px}
+.hamb span{display:block;height:2px;background:var(--noir);margin:7px 0;transition:transform .25s,opacity .25s}
+.hamb[aria-expanded="true"] span:nth-child(1){transform:translateY(9px) rotate(45deg)}
+.hamb[aria-expanded="true"] span:nth-child(2){opacity:0}
+.hamb[aria-expanded="true"] span:nth-child(3){transform:translateY(-9px) rotate(-45deg)}
+
+/* objetos em CSS puro */
+.obj{position:absolute;pointer-events:none;z-index:1;opacity:.95;animation:flutua 7s ease-in-out infinite}
+@keyframes flutua{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-14px) rotate(calc(var(--r,0deg) + 2deg))}}
+.radio{width:120px;height:78px;background:var(--ameixa);border-radius:12px;box-shadow:var(--sombra);--r:-6deg}
+.radio::before{content:"";position:absolute;left:10px;top:12px;width:56px;height:54px;border-radius:8px;
+  background:repeating-linear-gradient(90deg,#E0C7D7 0 3px,#c9acbd 3px 6px);border:3px solid var(--noir)}
+.radio::after{content:"";position:absolute;right:12px;top:14px;width:20px;height:20px;border-radius:50%;
+  background:var(--linho);box-shadow:0 30px 0 -2px var(--linho),inset 0 0 0 4px var(--blush)}
+.radio i{position:absolute;left:30px;top:-20px;width:3px;height:22px;background:var(--noir);transform:rotate(-20deg);transform-origin:bottom}
+.planta{width:86px;height:120px;--r:3deg}
+.planta .vaso{position:absolute;bottom:0;left:18px;width:50px;height:40px;background:var(--marrom);clip-path:polygon(0 0,100% 0,85% 100%,15% 100%);box-shadow:var(--sombra)}
+.planta .folha{position:absolute;bottom:36px;left:40px;width:22px;height:62px;background:var(--taupe);border-radius:100% 0 100% 0;transform-origin:bottom center}
+.planta .f1{transform:rotate(-38deg)}
+.planta .f2{transform:rotate(0deg);height:76px;background:#a59fa3}
+.planta .f3{transform:rotate(38deg) scaleX(-1)}
+.xicara{width:86px;height:70px;--r:-3deg}
+.xicara .pires{position:absolute;bottom:0;left:0;width:86px;height:12px;border-radius:50%;background:var(--branco);box-shadow:var(--sombra)}
+.xicara .copo{position:absolute;bottom:8px;left:12px;width:50px;height:44px;background:var(--branco);border-radius:4px 4px 24px 24px;box-shadow:inset 0 10px 0 var(--noir)}
+.xicara .alca{position:absolute;bottom:20px;left:56px;width:20px;height:22px;border:5px solid var(--branco);border-left:0;border-radius:0 14px 14px 0}
+.xicara .vapor{position:absolute;top:-4px;left:28px;width:4px;height:18px;border-radius:4px;background:rgba(53,30,40,.22);box-shadow:12px 4px 0 rgba(53,30,40,.15)}
+.envelope{width:104px;height:70px;background:var(--branco);border-radius:6px;box-shadow:var(--sombra);--r:7deg}
+.envelope::before{content:"";position:absolute;inset:0 0 auto 0;height:40px;background:var(--blush);clip-path:polygon(0 0,100% 0,50% 100%);border-radius:6px 6px 0 0}
+.envelope::after{content:"";position:absolute;left:50%;top:26px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--ameixa);box-shadow:0 2px 4px rgba(0,0,0,.25)}
+
+/* capa */
+.capa{padding:108px 0 0;overflow:hidden}
+.capa-grade{display:grid;grid-template-columns:1fr;gap:40px;align-items:center;position:relative;z-index:2}
+.capa h1{font-size:clamp(3.4rem,15vw,7rem);letter-spacing:-.02em}
+.capa h1 em{display:block;background:none;padding:0;color:var(--ameixa)}
+.capa .frase{font-size:1.15rem;max-width:34ch;margin:22px 0 28px;color:var(--tinta-suave)}
+.botoes{display:flex;flex-direction:column;gap:12px}
+.numeros-capa{display:flex;flex-wrap:wrap;gap:34px;margin-top:38px}
+.num-capa strong{display:block;font-family:'DM Serif Display',serif;font-weight:400;font-size:2.6rem;color:var(--ameixa);line-height:1}
+.num-capa span{font-size:.95rem;color:var(--tinta-suave)}
+.foto-principal{position:relative;justify-self:center;width:min(100%,360px);transform:rotate(2.5deg)}
+.foto-principal::before{content:"";position:absolute;inset:-18px;background:var(--blush);border-radius:26px;transform:rotate(-5deg);z-index:0}
+.moldura{position:relative;z-index:1;background:#fff;padding:14px 14px 46px;box-shadow:var(--sombra-forte);border-radius:4px}
+.foto{
+  aspect-ratio:4/5;width:100%;display:flex;align-items:flex-end;justify-content:center;padding:16px;text-align:center;
+  background:linear-gradient(160deg,#918C8F 0%,#6C5048 45%,#462639 100%);
+  color:rgba(255,255,255,.95);font-family:'Caveat',cursive;font-size:1.35rem;font-weight:700;text-shadow:0 1px 3px rgba(0,0,0,.35)
+}
+.foto img{width:100%;height:100%;object-fit:cover;display:block}
+.carimbo{
+  position:absolute;z-index:2;right:-14px;bottom:-26px;width:104px;height:104px;border-radius:50%;
+  border:3px dashed var(--ameixa);color:var(--ameixa);background:rgba(245,238,242,.95);
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  font-family:'Caveat',cursive;font-weight:700;font-size:1.25rem;line-height:1.05;transform:rotate(-14deg)
+}
+.carimbo::before{content:"";position:absolute;inset:6px;border:1.5px solid var(--ameixa);border-radius:50%;opacity:.45}
+
+/* marcas em destaque */
+.marcas{margin-top:80px;background:var(--noir);color:var(--linho);padding:56px 0 60px;position:relative;z-index:2}
+.marcas .titulo-secao{text-align:center;margin-bottom:30px}
+.marcas .legenda{color:var(--blush)}
+.marcas h2{font-size:clamp(1.7rem,5vw,2.6rem)}
+.marcas em{color:var(--blush);background:none}
+.logos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.logo-marca{background:var(--linho);border-radius:14px;min-height:78px;display:flex;align-items:center;justify-content:center;padding:12px;text-align:center;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.logo-marca img{max-height:42px;max-width:100%;object-fit:contain}
+.logo-marca span{font-family:'DM Serif Display',serif;font-size:1.05rem;color:var(--ameixa);line-height:1.15}
+
+/* etiquetas do sobre mim */
+.chips{list-style:none;padding:0;margin:22px 0 0;display:flex;flex-wrap:wrap;gap:10px}
+.chips li{border:2px solid var(--noir);background:var(--branco);color:var(--noir);padding:8px 18px;font-weight:500;font-size:.95rem;letter-spacing:.02em}
+
+/* sobre */
+.sobre-grade{display:grid;grid-template-columns:1fr;gap:44px;align-items:center}
+.sobre .moldura{transform:rotate(-2.5deg);max-width:360px;margin-inline:auto}
+.sobre p{max-width:52ch}
+.promessas{list-style:none;padding:0;margin:24px 0}
+.promessas li{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px dashed rgba(53,30,40,.28)}
+.promessas .marca{flex:none;width:28px;height:28px;border-radius:50%;background:var(--ameixa);color:var(--linho);display:grid;place-items:center;font-size:.95rem;font-weight:500}
+.assinatura{font-family:'Caveat',cursive;font-weight:700;font-size:2.4rem;color:var(--ameixa);transform:rotate(-3deg);display:inline-block;margin-top:6px}
+
+/* vídeos: tudo no formato do reels (9:16) */
+.reel{position:relative;aspect-ratio:9/16;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:12px;text-align:center;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.45)}
+.reel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.reel .rotulo-reel{position:relative;font-family:'Caveat',cursive;font-weight:700;font-size:1.1rem;line-height:1.15}
+.g0{background:linear-gradient(170deg,#6C5048,#462639 65%,#351E28)}
+.g1{background:linear-gradient(170deg,#7d6f75,#5a3a4b 60%,#351E28)}
+.g2{background:linear-gradient(170deg,#918C8F,#6C5048 55%,#462639)}
+.play{position:absolute;top:50%;left:50%;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;background:rgba(245,238,242,.95);display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.3);transition:transform .25s}
+.play::after{content:"";margin-left:4px;border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent var(--ameixa)}
+
+/* destaques */
+.destaques-grade{display:grid;grid-template-columns:1fr;gap:24px;max-width:380px;margin-inline:auto}
+.card-video{display:block;text-decoration:none;background:var(--branco);border-radius:var(--raio);padding:12px;box-shadow:var(--sombra);transition:transform .3s,box-shadow .3s}
+.card-corpo{padding:16px 6px 6px}
+.card-corpo h3{font-size:1.4rem;margin-bottom:6px;color:var(--noir)}
+.card-corpo p{margin:0;font-size:.97rem;color:var(--tinta-suave)}
+
+/* trabalhos */
+.filtros{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.filtro{padding:9px 18px;min-height:44px;border-radius:999px;border:2px solid var(--ameixa);background:transparent;color:var(--ameixa);font:500 .93rem 'Outfit',sans-serif;cursor:pointer;transition:background .2s,color .2s}
+.filtro[aria-pressed="true"]{background:var(--ameixa);color:var(--linho)}
+.galeria{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.trabalho{background:var(--branco);padding:8px 8px 12px;border-radius:14px;box-shadow:var(--sombra);animation:entra .45s both;display:block;text-decoration:none;color:inherit}
+@keyframes entra{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+.trabalho .play{width:48px;height:48px;margin:-24px 0 0 -24px}
+.trabalho .play::after{border-width:7px 0 7px 12px}
+.trabalho h3{font-size:1rem;margin:10px 4px 0}
+.trabalho small{display:block;margin:0 4px;color:var(--marrom);font-weight:500;text-transform:uppercase;letter-spacing:.07em;font-size:.68rem}
+
+/* canva tech */
+.canva{background:rgba(224,199,215,.35)}
+.canva p.intro{margin:-14px 0 30px;color:var(--tinta-suave);max-width:50ch}
+.canva-grade{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 18px;margin:0 -16px;padding-inline:16px;-webkit-overflow-scrolling:touch}
+.canva-grade .card-video{flex:0 0 66%;scroll-snap-align:start}
+
+/* serviços */
+.servicos-grade{display:grid;grid-template-columns:1fr;gap:16px}
+.servico{background:var(--branco);border-radius:var(--raio);padding:26px 24px;box-shadow:var(--sombra);position:relative;transition:transform .3s}
+.servico .n{font-family:'Caveat',cursive;font-weight:700;font-size:2.4rem;color:var(--ameixa);line-height:1}
+.servico h3{font-size:1.45rem;margin:8px 0}
+.servico p{margin:0;color:var(--tinta-suave);font-size:.98rem}
+.fita{background:var(--ameixa);color:var(--blush);overflow:hidden;padding:15px 0;margin-top:56px;transform:rotate(-1.2deg);width:104%;margin-left:-2%;box-shadow:var(--sombra)}
+.fita-trilho{display:flex;width:max-content;animation:rola 32s linear infinite}
+.fita-trilho span{font-family:'DM Serif Display',serif;font-style:italic;font-size:1.5rem;padding:0 22px;white-space:nowrap}
+.fita-trilho span::after{content:"✦";margin-left:44px;font-style:normal;font-size:1rem;opacity:.7}
+@keyframes rola{to{transform:translateX(-50%)}}
+
+/* números e depoimentos */
+.metricas{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:0 auto 48px;max-width:560px}
+.metrica{text-align:center;padding:26px 10px;border:2px dashed rgba(70,38,57,.5);border-radius:var(--raio);background:rgba(255,251,253,.6)}
+.metrica strong{display:block;font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(2.6rem,10vw,3.6rem);color:var(--ameixa);line-height:1.05}
+.metrica span{font-size:.95rem;color:var(--tinta-suave)}
+.sub{font-family:'Caveat',cursive;font-weight:700;font-size:1.7rem;color:var(--marrom);margin:0 0 18px;text-align:center}
+.depoimentos{display:grid;grid-template-columns:1fr;gap:18px}
+.depoimento{margin:0;background:var(--branco);border-radius:var(--raio);padding:28px 26px 24px;box-shadow:var(--sombra);position:relative}
+.depoimento::before{content:"“";position:absolute;top:2px;left:18px;font-family:'DM Serif Display',serif;font-size:5rem;color:var(--blush);line-height:1}
+.depoimento blockquote{margin:16px 0 18px;padding:0;position:relative}
+.depoimento figcaption strong{display:block;font-weight:500}
+.depoimento figcaption span{font-family:'Caveat',cursive;font-weight:700;font-size:1.2rem;color:var(--marrom)}
+
+/* contato */
+.contato{overflow:hidden}
+.contato-grade{display:grid;grid-template-columns:1fr;gap:32px;align-items:start;position:relative;z-index:2}
+form.form{background:var(--branco);padding:24px 18px;border-radius:var(--raio);box-shadow:var(--sombra)}
+label{display:block;font-weight:500;font-size:.95rem;margin-bottom:6px}
+input,textarea{width:100%;font:300 1rem 'Outfit',sans-serif;color:var(--tinta);padding:13px 15px;border:1.5px solid rgba(53,30,40,.28);border-radius:12px;background:#fff;margin-bottom:18px}
+textarea{min-height:130px;resize:vertical}
+input:focus,textarea:focus{outline:3px solid rgba(70,38,57,.5);outline-offset:1px;border-color:var(--ameixa)}
+.confirma{display:none;text-align:center;padding:28px 8px}
+.confirma.ativa{display:block}
+.confirma h3{font-size:1.9rem;color:var(--ameixa);margin-bottom:8px}
+.canais{display:grid;gap:12px}
+.canal{display:flex;align-items:center;gap:14px;text-decoration:none;background:var(--branco);padding:16px 18px;border-radius:var(--raio);box-shadow:var(--sombra);transition:transform .2s}
+.canal b{display:block;font-weight:500}
+.canal small{color:var(--tinta-suave);font-size:.9rem;word-break:break-all}
+.canal .ico{flex:none;width:44px;height:44px;border-radius:50%;background:var(--ameixa);color:var(--linho);display:grid;place-items:center;font-size:1.1rem}
+
+/* rodapé */
+footer{background:var(--noir);color:var(--linho);padding:44px 0 34px;text-align:center}
+footer .logo{color:var(--linho)}
+footer .logo span{color:var(--blush)}
+.redes{display:flex;justify-content:center;gap:10px 22px;flex-wrap:wrap;list-style:none;padding:0;margin:18px 0}
+.redes a{text-decoration:underline;text-underline-offset:4px}
+footer small{opacity:.75}
+
+/* card de captura */
+.fundo{position:fixed;inset:0;z-index:500;background:rgba(30,15,24,.65);display:none;align-items:center;justify-content:center;padding:16px}
+.fundo.aberto{display:flex;animation:entra .3s both}
+.captura{position:relative;width:min(440px,100%);max-height:94vh;overflow:auto;background:var(--linho);border-radius:var(--raio);padding:36px 24px 26px;box-shadow:var(--sombra-forte);border-top:8px solid var(--ameixa)}
+.captura h2{font-size:1.8rem;margin-bottom:8px}
+.captura p{margin:0 0 18px;color:var(--tinta-suave)}
+.fechar{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;border-radius:50%;background:transparent;font-size:1.7rem;cursor:pointer;color:var(--noir)}
+.fechar:hover{background:rgba(53,30,40,.08)}
+
+/* entrada ao rolar */
+.revela{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+.revela.visivel{opacity:1;transform:none}
+
+/* ===== CELULAR pequeno: objetos soltos escondidos ===== */
+@media (max-width:640px){
+  .obj.radio,.obj.planta,.obj.xicara{display:none}
+  .obj.envelope{transform:scale(.7);right:2%!important}
+  .btn{width:100%}
+}
+
+/* ===== MENU SANDUÍCHE (celular e tablet pequeno) ===== */
+@media (max-width:900px){
+  .hamb{display:block}
+  nav{position:absolute;top:68px;left:0;right:0;background:var(--linho);border-bottom:1px solid rgba(53,30,40,.18);box-shadow:var(--sombra);max-height:0;overflow:hidden;transition:max-height .35s ease}
+  nav.aberto{max-height:440px}
+  nav ul{flex-direction:column;gap:0;padding:8px 20px 18px}
+  nav a{display:block;padding:14px 0;border-bottom:1px dashed rgba(53,30,40,.22)}
+}
+
+/* ===== TABLET ===== */
+@media (min-width:700px){
+  body{font-size:17px}
+  section{padding:88px 0}
+  .botoes{flex-direction:row;flex-wrap:wrap}
+  .galeria{grid-template-columns:repeat(3,1fr);gap:18px}
+  .logos{grid-template-columns:repeat(4,1fr);gap:16px}
+  .servicos-grade{grid-template-columns:repeat(2,1fr);gap:20px}
+  .depoimentos{grid-template-columns:repeat(2,1fr)}
+  .canva-grade{margin:0;padding-inline:4px}
+  .canva-grade .card-video{flex-basis:42%}
+  form.form{padding:32px}
+}
+
+/* ===== COMPUTADOR ===== */
+@media (min-width:1000px){
+  .container{width:min(1240px,100% - 64px)}
+  .capa{padding-top:130px}
+  .capa-grade{grid-template-columns:1.15fr .85fr;gap:64px}
+  .capa .frase{font-size:1.3rem}
+  .foto-principal{width:min(100%,400px)}
+  .sobre-grade{grid-template-columns:.8fr 1.2fr;gap:72px}
+  .destaques-grade{grid-template-columns:repeat(3,1fr);max-width:none;gap:30px}
+  .galeria{grid-template-columns:repeat(4,1fr);gap:22px}
+  .logos{grid-template-columns:repeat(6,1fr)}
+  .canva-grade{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;overflow:visible;max-width:900px}
+  .servicos-grade{grid-template-columns:repeat(3,1fr);gap:24px}
+  .servico{padding:30px 26px}
+  .depoimentos{grid-template-columns:repeat(3,1fr);gap:24px}
+  .contato-grade{grid-template-columns:1.1fr .9fr;gap:56px}
+  .canal{padding:18px 22px}
+}
+@media (min-width:1300px){
+  .galeria{grid-template-columns:repeat(5,1fr)}
+}
+
+/* hover só onde existe mouse */
+@media (hover:hover){
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--sombra)}
+  .card-video:hover{transform:translateY(-6px) rotate(-.6deg);box-shadow:var(--sombra-forte)}
+  .card-video:hover .play,.trabalho:hover .play{transform:scale(1.12)}
+  .trabalho{transition:transform .25s}
+  .trabalho:hover{transform:translateY(-4px)}
+  .servico:hover{transform:translateY(-4px)}
+  .canal:hover{transform:translateX(6px)}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .revela{opacity:1;transform:none}
+  .fita-trilho{flex-wrap:wrap;width:auto}
+}
+</style>
+</head>
+<body>
+<a class="pular" href="#sobre" data-i18n="pular"></a>
+
+<header class="menu">
+  <div class="container menu-linha">
+    <a class="logo" href="#topo">Nathalia <span>Moura</span></a>
+    <nav id="menuNav" data-i18n-aria="menuAria"><ul id="menuLinks"></ul></nav>
+    <div class="acoes">
+      <div class="idioma" role="group" data-i18n-aria="idiomaAria">
+        <button type="button" data-lang="pt" aria-pressed="true">PT</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <button class="hamb" id="hamb" aria-expanded="false" aria-controls="menuNav" data-i18n-aria="abrirMenu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="topo">
+  <!-- 1. CAPA -->
+  <section class="capa" aria-labelledby="titulo-capa">
+    <div class="obj radio" style="top:120px;left:2%;" aria-hidden="true"><i></i></div>
+    <div class="obj planta" style="top:150px;right:2%;animation-delay:-2s" aria-hidden="true"><div class="vaso"></div><div class="folha f1"></div><div class="folha f2"></div><div class="folha f3"></div></div>
+    <div class="obj xicara" style="bottom:300px;left:46%;animation-delay:-4s" aria-hidden="true"><div class="pires"></div><div class="copo"></div><div class="alca"></div><div class="vapor"></div></div>
+    <div class="container capa-grade">
+      <div class="revela">
+        <span class="legenda" data-i18n="heroTag"></span>
+        <h1 id="titulo-capa">Nathalia <em>Moura</em></h1>
+        <p class="frase" data-i18n="heroFrase"></p>
+        <div class="botoes">
+          <a class="btn btn-cheio" href="#contato" data-i18n="btnFalar"></a>
+          <a class="btn btn-vazado" href="#trabalhos" data-i18n="btnVer"></a>
+        </div>
+        <div class="numeros-capa">
+          <div class="num-capa"><strong data-conta="50" data-prefixo="+">+0</strong><span data-i18n="numVideos"></span></div>
+          <div class="num-capa"><strong data-conta="30" data-prefixo="+">+0</strong><span data-i18n="numMarcas"></span></div>
+        </div>
+      </div>
+      <div class="foto-principal revela">
+        <div class="moldura">
+          <!-- COMO TROCAR A FOTO: apague a div class="foto" abaixo e coloque no lugar:
+               <img src="foto-principal.jpg" alt="Nathalia Moura segurando um produto de beleza">
+               Use uma imagem leve (até 300 KB), no formato 4:5. -->
+          <div class="foto" role="img" data-i18n-aria="fotoAria" data-i18n="fotoLegenda"></div>
+        </div>
+        <div class="carimbo" aria-hidden="true" data-i18n-html="carimbo"></div>
+      </div>
+    </div>
+
+    <!-- MARCAS EM DESTAQUE -->
+    <div class="marcas" aria-labelledby="titulo-marcas">
+      <div class="container">
+        <div class="titulo-secao">
+          <span class="legenda" data-i18n="marcasLegenda"></span>
+          <h2 id="titulo-marcas" data-i18n-html="marcasTitulo"></h2>
+        </div>
+        <ul class="logos" id="listaMarcas"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. SOBRE MIM -->
+  <section id="sobre" class="sobre" aria-labelledby="titulo-sobre">
+    <div class="obj xicara" style="top:60px;right:4%;" aria-hidden="true"><div class="pires"></div><div class="copo"></div><div class="alca"></div><div class="vapor"></div></div>
+    <div class="container sobre-grade">
+      <div class="revela">
+        <div class="moldura">
+          <!-- COMO TROCAR A FOTO: substitua a div class="foto" por
+               <img src="foto-sobre.jpg" alt="Nathalia Moura sorrindo em sua mesa de trabalho"> -->
+          <div class="foto" role="img" data-i18n-aria="fotoAria" data-i18n="fotoLegenda"></div>
+        </div>
+      </div>
+      <div class="revela">
+        <span class="legenda" data-i18n="sobreLegenda"></span>
+        <h2 id="titulo-sobre" data-i18n-html="sobreTitulo"></h2>
+        <p style="margin-top:20px" data-i18n="sobreP1"></p>
+        <p data-i18n="sobreP2"></p>
+        <ul class="chips" id="listaChips"></ul>
+        <ul class="promessas" id="listaPromessas"></ul>
+        <span class="assinatura">Nathalia Moura</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. CONTEÚDOS DE DESTAQUE -->
+  <section id="destaques" aria-labelledby="titulo-destaques">
+    <div class="container">
+      <div class="titulo-secao revela">
+        <span class="legenda" data-i18n="destLegenda"></span>
+        <h2 id="titulo-destaques" data-i18n-html="destTitulo"></h2>
+      </div>
+      <div class="destaques-grade" id="gradeDestaques"></div>
+    </div>
+  </section>
+
+  <!-- 4. TRABALHOS POR NICHO -->
+  <section id="trabalhos" aria-labelledby="titulo-trabalhos">
+    <div class="container">
+      <div class="titulo-secao revela">
+        <span class="legenda" data-i18n="trabLegenda"></span>
+        <h2 id="titulo-trabalhos" data-i18n-html="trabTitulo"></h2>
+      </div>
+      <div class="filtros revela" id="filtros" role="group" data-i18n-aria="filtrosAria"></div>
+      <div class="galeria" id="galeria" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- TECH CANVA (campo breve de vídeos) -->
+  <section id="canva" class="canva" aria-labelledby="titulo-canva">
+    <div class="container">
+      <div class="titulo-secao revela">
+        <span class="legenda" data-i18n="canvaLegenda"></span>
+        <h2 id="titulo-canva" data-i18n-html="canvaTitulo"></h2>
+      </div>
+      <p class="intro revela" data-i18n="canvaIntro"></p>
+      <div class="canva-grade" id="gradeCanva"></div>
+    </div>
+  </section>
+
+  <!-- 5. COMO EU TE AJUDO -->
+  <section id="servicos" aria-labelledby="titulo-servicos">
+    <div class="container">
+      <div class="titulo-secao revela">
+        <span class="legenda" data-i18n="servLegenda"></span>
+        <h2 id="titulo-servicos" data-i18n-html="servTitulo"></h2>
+      </div>
+      <div class="servicos-grade" id="gradeServicos"></div>
+    </div>
+    <div class="fita" aria-hidden="true"><div class="fita-trilho" id="fitaTrilho"></div></div>
+  </section>
+
+  <!-- 6. NÚMEROS E DEPOIMENTOS -->
+  <section id="numeros" aria-labelledby="titulo-numeros">
+    <div class="container">
+      <div class="titulo-secao revela">
+        <span class="legenda" data-i18n="numLegenda"></span>
+        <h2 id="titulo-numeros" data-i18n-html="numTitulo"></h2>
+      </div>
+      <div class="metricas revela">
+        <div class="metrica"><strong data-conta="50" data-prefixo="+">+0</strong><span data-i18n="numVideos"></span></div>
+        <div class="metrica"><strong data-conta="30" data-prefixo="+">+0</strong><span data-i18n="numMarcas"></span></div>
+      </div>
+      <h3 class="sub revela" data-i18n="depSub"></h3>
+      <div class="depoimentos" id="gradeDepoimentos"></div>
+    </div>
+  </section>
+
+  <!-- 7. BORA CRIAR JUNTOS -->
+  <section id="contato" class="contato" aria-labelledby="titulo-contato">
+    <div class="obj envelope" style="top:50px;right:6%;" aria-hidden="true"></div>
+    <div class="obj planta" style="bottom:40px;left:2%;animation-delay:-3s" aria-hidden="true"><div class="vaso"></div><div class="folha f1"></div><div class="folha f2"></div><div class="folha f3"></div></div>
+    <div class="container">
+      <div class="titulo-secao revela">
+        <span class="legenda" data-i18n="contLegenda"></span>
+        <h2 id="titulo-contato" data-i18n-html="contTitulo"></h2>
+      </div>
+      <div class="contato-grade">
+        <div class="revela">
+          <form class="form" id="formContato" novalidate>
+            <div id="camposForm">
+              <label for="nome" data-i18n="lblNome"></label>
+              <input id="nome" name="nome" type="text" autocomplete="name" required>
+              <label for="email" data-i18n="lblEmail"></label>
+              <input id="email" name="email" type="email" autocomplete="email" required>
+              <label for="msg" data-i18n="lblMsg"></label>
+              <textarea id="msg" name="msg" required></textarea>
+              <p id="erroForm" role="alert" style="color:var(--noir);font-weight:500;margin:0 0 12px;min-height:1.4em"></p>
+              <button class="btn btn-cheio" type="submit" data-i18n="btnEnviar"></button>
+            </div>
+            <div class="confirma" id="confirma" role="status" tabindex="-1">
+              <h3 data-i18n="okTitulo"></h3>
+              <p data-i18n="okTexto"></p>
+              <button class="btn btn-vazado" type="button" id="novaMsg" data-i18n="btnOutra"></button>
+            </div>
+          </form>
+        </div>
+        <div class="canais revela">
+          <a class="canal" id="linkZap" href="#" target="_blank" rel="noopener"><span class="ico" aria-hidden="true">✆</span><span><b>WhatsApp</b><small id="txtZap"></small></span></a>
+          <a class="canal" id="linkEmail" href="#"><span class="ico" aria-hidden="true">✉</span><span><b>E-mail</b><small id="txtEmail"></small></span></a>
+          <a class="canal" id="linkInsta" href="#" target="_blank" rel="noopener"><span class="ico" aria-hidden="true">◎</span><span><b>Instagram</b><small id="txtInsta"></small></span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- 8. RODAPÉ -->
+<footer>
+  <div class="container">
+    <a class="logo" href="#topo">Nathalia <span>Moura</span></a>
+    <ul class="redes" id="redesRodape"></ul>
+    <small>© <span id="ano"></span> Nathalia Moura. <span data-i18n="rodape"></span></small>
+  </div>
+</footer>
+
+<!-- CARD DE CAPTURA -->
+<div class="fundo" id="fundoCaptura">
+  <div class="captura" role="dialog" aria-modal="true" aria-labelledby="tituloCaptura">
+    <button class="fechar" id="fecharCaptura" data-i18n-aria="fechar">×</button>
+    <div id="capturaForm">
+      <h2 id="tituloCaptura" data-i18n-html="capTitulo"></h2>
+      <p data-i18n="capTexto"></p>
+      <form id="formCaptura" novalidate>
+        <label for="capNome" data-i18n="lblNome"></label>
+        <input id="capNome" type="text" autocomplete="name" required>
+        <label for="capEmail" data-i18n="lblEmail"></label>
+        <input id="capEmail" type="email" autocomplete="email" required>
+        <p id="erroCap" role="alert" style="color:var(--noir);font-weight:500;margin:0 0 10px;min-height:1.3em"></p>
+        <button class="btn btn-cheio" type="submit" style="width:100%" data-i18n="capBtn"></button>
+      </form>
+    </div>
+    <div class="confirma" id="capturaOk" role="status">
+      <h3 data-i18n="capOkTitulo"></h3>
+      <p data-i18n="capOkTexto"></p>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ===================================================================
+   DADOS EDITÁVEIS: troque os textos nos arrays abaixo, sem mexer no HTML.
+   Onde houver { pt: "...", en: "..." }, o primeiro texto aparece em português
+   e o segundo em inglês.
+   =================================================================== */
+
+/* Seus dados de contato */
+const CONTATO = {
+  instagram: "@nathmoura.r",
+  email: "nathaliamouraugc@gmail.com",
+  whatsapp: "5511957454242",       // apenas números, com 55 na frente
+  whatsappTexto: "(11) 95745-4242"
+};
+
+/* Links do menu: [id da seção, chave do texto] */
+const MENU = [["sobre","mSobre"],["destaques","mDestaques"],["trabalhos","mTrabalhos"],["servicos","mServicos"],["numeros","mNumeros"],["contato","mContato"]];
+
+/* MARCAS COM LOGO.
+   COMO TROCAR PELO LOGO REAL: coloque o arquivo do logo na mesma pasta do index.html
+   (ou numa pasta logos) e escreva o caminho no campo logo. Exemplo: logo: "logos/meliuz.png".
+   Enquanto o campo estiver vazio, aparece o nome da marca escrito. */
+const MARCAS = [
+  { nome: "Méliuz",     logo: "" },
+  { nome: "L'Amazonie", logo: "" },
+  { nome: "Medicube",   logo: "" },
+  { nome: "Avon",       logo: "" },
+  { nome: "Elseve",     logo: "" },
+  { nome: "Pantene",    logo: "" },
+  { nome: "Neutrogena", logo: "" },
+  { nome: "Bel Col",    logo: "" },
+  { nome: "Novex",      logo: "" },
+  { nome: "Lumy",       logo: "" },
+  { nome: "Vizzela",    logo: "" },
+  { nome: "Any Any",    logo: "" }
+];
+
+/* Etiquetas da seção Sobre mim (os quadradinhos brancos) */
+const CHIPS = [
+  { pt: "25 Anos", en: "25 years old" },
+  { pt: "Mauá SP", en: "Mauá, SP" },
+  { pt: "+30 Marcas", en: "30+ brands" }
+];
+
+/* Três promessas da seção Sobre */
+const PROMESSAS = [
+  { pt: "Roteiro aprovado por você antes de gravar", en: "Script approved by you before filming" },
+  { pt: "Uma rodada de ajuste inclusa", en: "One round of edits included" },
+  { pt: "Entrega em até 72 horas úteis", en: "Delivery within 72 business hours" }
+];
+
+/* Três conteúdos de destaque.
+   link = endereço do vídeo (TikTok, Instagram, YouTube...)
+   capa = endereço da imagem vertical 9:16 (deixe "" para usar o degradê) */
+const DESTAQUES = [
+  { link: "#", capa: "", titulo: { pt: "Título do conteúdo 01", en: "Content title 01" }, contexto: { pt: "Uma linha curta de contexto: marca, objetivo e formato.", en: "One short line of context: brand, goal and format." } },
+  { link: "#", capa: "", titulo: { pt: "Título do conteúdo 02", en: "Content title 02" }, contexto: { pt: "Uma linha curta de contexto: marca, objetivo e formato.", en: "One short line of context: brand, goal and format." } },
+  { link: "#", capa: "", titulo: { pt: "Título do conteúdo 03", en: "Content title 03" }, contexto: { pt: "Uma linha curta de contexto: marca, objetivo e formato.", en: "One short line of context: brand, goal and format." } }
+];
+
+/* Nichos (o id liga cada trabalho ao seu nicho) */
+const NICHOS = [
+  { id: "skincare",  pt: "Skincare",          en: "Skincare" },
+  { id: "tech",      pt: "Tech",              en: "Tech" },
+  { id: "cabelo",    pt: "Cabelo",            en: "Hair" },
+  { id: "maquiagem", pt: "Maquiagem",         en: "Makeup" },
+  { id: "moda",      pt: "Moda e acessórios", en: "Fashion and accessories" },
+  { id: "bemestar",  pt: "Bem-estar e fit",   en: "Wellness and fitness" }
+];
+
+/* TRABALHOS: vídeos no formato reels (9:16).
+   link = endereço do vídeo, capa = imagem vertical 9:16 (deixe "" para o degradê),
+   marca = nome da marca. Para adicionar um vídeo, copie uma linha e troque o nicho. */
+const TRABALHOS = [
+  { nicho: "skincare",  marca: "Marca 01", link: "", capa: "" },
+  { nicho: "skincare",  marca: "Marca 02", link: "", capa: "" },
+  { nicho: "skincare",  marca: "Marca 03", link: "", capa: "" },
+  { nicho: "skincare",  marca: "Marca 04", link: "", capa: "" },
+  { nicho: "tech",      marca: "Marca 05", link: "", capa: "" },
+  { nicho: "tech",      marca: "Marca 06", link: "", capa: "" },
+  { nicho: "tech",      marca: "Marca 07", link: "", capa: "" },
+  { nicho: "tech",      marca: "Marca 08", link: "", capa: "" },
+  { nicho: "cabelo",    marca: "Marca 09", link: "", capa: "" },
+  { nicho: "cabelo",    marca: "Marca 10", link: "", capa: "" },
+  { nicho: "cabelo",    marca: "Marca 11", link: "", capa: "" },
+  { nicho: "cabelo",    marca: "Marca 12", link: "", capa: "" },
+  { nicho: "maquiagem", marca: "Marca 13", link: "", capa: "" },
+  { nicho: "maquiagem", marca: "Marca 14", link: "", capa: "" },
+  { nicho: "maquiagem", marca: "Marca 15", link: "", capa: "" },
+  { nicho: "maquiagem", marca: "Marca 16", link: "", capa: "" },
+  { nicho: "moda",      marca: "Marca 17", link: "", capa: "" },
+  { nicho: "moda",      marca: "Marca 18", link: "", capa: "" },
+  { nicho: "moda",      marca: "Marca 19", link: "", capa: "" },
+  { nicho: "bemestar",  marca: "Marca 20", link: "", capa: "" },
+  { nicho: "bemestar",  marca: "Marca 21", link: "", capa: "" },
+  { nicho: "bemestar",  marca: "Marca 22", link: "", capa: "" }
+];
+
+/* TECH CANVA: vídeos do campo breve (formato reels 9:16) */
+const CANVA = [
+  { link: "", capa: "" },
+  { link: "", capa: "" },
+  { link: "", capa: "" }
+];
+
+/* Seis serviços */
+const SERVICOS = [
+  { titulo: { pt: "Vídeos UGC", en: "UGC videos" }, texto: { pt: "Roteiro, gravação e edição de um vídeo autêntico, pensado para a sua marca e o seu público.", en: "Script, filming and editing of an authentic video, made for your brand and your audience." } },
+  { titulo: { pt: "Tech Canva", en: "Tech Canva" }, texto: { pt: "Conteúdo de tecnologia e Canva, com passo a passo claro e fácil de entender.", en: "Tech and Canva content, with a clear and easy to follow step by step." } },
+  { titulo: { pt: "Vídeos ADS", en: "ADS videos" }, texto: { pt: "Vídeos e cortes prontos para anúncios pagos, nos formatos e tempos certos.", en: "Videos and cuts ready for paid ads, in the right formats and lengths." } },
+  { titulo: { pt: "Vídeos storytelling", en: "Storytelling videos" }, texto: { pt: "Histórias reais de uso do produto, que criam conexão e fazem o público lembrar da marca.", en: "Real stories of using the product, creating connection and making the audience remember the brand." } },
+  { titulo: { pt: "Publicação no meu perfil", en: "Posting on my profile" }, texto: { pt: "Divulgação do conteúdo no meu perfil, com a minha audiência e a minha voz.", en: "Your content shared on my profile, with my audience and my voice." } },
+  { titulo: { pt: "Pacote mensal", en: "Monthly package" }, texto: { pt: "Conteúdos recorrentes durante o mês, com planejamento e condição especial.", en: "Recurring content throughout the month, with planning and a special rate." } }
+];
+
+/* Três depoimentos */
+const DEPOIMENTOS = [
+  { texto: { pt: "Escreva aqui o depoimento real do primeiro cliente, em uma ou duas frases.", en: "Write the first client's real testimonial here, in one or two sentences." }, nome: "Cliente 01", empresa: "Marca 01" },
+  { texto: { pt: "Escreva aqui o depoimento real do segundo cliente, em uma ou duas frases.", en: "Write the second client's real testimonial here, in one or two sentences." }, nome: "Cliente 02", empresa: "Marca 02" },
+  { texto: { pt: "Escreva aqui o depoimento real do terceiro cliente, em uma ou duas frases.", en: "Write the third client's real testimonial here, in one or two sentences." }, nome: "Cliente 03", empresa: "Marca 03" }
+];
+
+/* TEXTOS FIXOS DA PÁGINA nos dois idiomas */
+const T = {
+  pt: {
+    pular:"Pular para o conteúdo", menuAria:"Principal", idiomaAria:"Idioma", abrirMenu:"Abrir menu", fecharMenu:"Fechar menu",
+    mSobre:"Sobre", mDestaques:"Destaques", mTrabalhos:"Trabalhos", mServicos:"Serviços", mNumeros:"Números", mContato:"Contato",
+    heroTag:"UGC Creator e biomédica esteta",
+    heroFrase:"Eu crio vídeos reais e roteiros com intenção que fazem a sua marca ser entendida, lembrada e comprada.",
+    btnFalar:"Falar comigo", btnVer:"Ver os trabalhos",
+    numVideos:"vídeos entregues", numMarcas:"marcas trabalhadas",
+    fotoAria:"Espaço reservado para a foto da creator", fotoLegenda:"foto da creator 4:5", carimbo:"feito<br>à mão",
+    marcasLegenda:"quem já criou comigo", marcasTitulo:"Marcas que já <em>confiaram</em> no meu trabalho",
+    logoAlt:"Logo da marca ",
+    sobreLegenda:"um oi de verdade", sobreTitulo:"Prazer, eu sou a <em>Nath</em>",
+    sobreP1:"Sou UGC Creator e biomédica esteta, e também sou mãe. Eu acredito em uma beleza com intenção, que realça quem você é, sem transformar ninguém em outra pessoa.",
+    sobreP2:"Cuido de cada vídeo do começo ao fim: pensar o roteiro, gravar, editar e entregar tudo prontinho para a sua marca. Com a minha formação, explico produto com segurança e sem exagero, e isso faz o público confiar.",
+    destLegenda:"os preferidos da mesa", destTitulo:"Conteúdos de <em>destaque</em>", assistir:"Assistir: ",
+    trabLegenda:"escolha um nicho", trabTitulo:"Trabalhos por <em>nicho</em>", todos:"Todos", filtrosAria:"Filtrar trabalhos por nicho",
+    video:"Vídeo", verVideo:"Assistir vídeo",
+    canvaLegenda:"um cantinho de tecnologia", canvaTitulo:"Tech <em>Canva</em>", canvaIntro:"Uma seleção rápida dos meus vídeos de tecnologia e Canva.",
+    canvaVideo:"Vídeo Canva", canvaCapa:"vídeo 9:16",
+    servLegenda:"seis jeitos de trabalharmos juntas", servTitulo:"Como eu <em>te ajudo</em>",
+    numLegenda:"o que já entreguei", numTitulo:"Números e <em>depoimentos</em>", depSub:"Quem já trabalhou comigo",
+    contLegenda:"me conta a sua ideia", contTitulo:"Bora criar <em>juntos</em>",
+    lblNome:"Nome", lblEmail:"E-mail", lblMsg:"Mensagem", btnEnviar:"Enviar mensagem",
+    erroForm:"Preencha nome, um e-mail válido e a mensagem.",
+    okTitulo:"Mensagem recebida!", okTexto:"Obrigada pelo carinho. Eu respondo você em breve.", btnOutra:"Enviar outra mensagem",
+    zapMsg:"Oi, Nath! Vi o seu portfólio e quero conversar sobre um projeto.",
+    rodape:"Feito à mão, com intenção.",
+    capTitulo:"Quer meu <em>mídia kit</em> completo?", capTexto:"Deixe seus dados e eu envio para você.", capBtn:"Quero receber",
+    erroCap:"Informe seu nome e um e-mail válido.", capOkTitulo:"Pronto!", capOkTexto:"Seu mídia kit vai chegar no seu e-mail.", fechar:"Fechar",
+    docTitulo:"Nathalia Moura | Portfólio UGC",
+    docDesc:"Portfólio de Nathalia Moura, UGC Creator de skincare, tech, cabelo, maquiagem, moda e bem-estar. Roteiro, vídeo e edição para marcas."
+  },
+  en: {
+    pular:"Skip to content", menuAria:"Main", idiomaAria:"Language", abrirMenu:"Open menu", fecharMenu:"Close menu",
+    mSobre:"About", mDestaques:"Highlights", mTrabalhos:"Work", mServicos:"Services", mNumeros:"Numbers", mContato:"Contact",
+    heroTag:"UGC Creator and aesthetic biomedical professional",
+    heroFrase:"I create real videos and intentional scripts that help your brand get understood, remembered and bought.",
+    btnFalar:"Talk to me", btnVer:"See my work",
+    numVideos:"videos delivered", numMarcas:"brands worked with",
+    fotoAria:"Placeholder for the creator photo", fotoLegenda:"creator photo 4:5", carimbo:"hand<br>made",
+    marcasLegenda:"who has created with me", marcasTitulo:"Brands that have <em>trusted</em> my work",
+    logoAlt:"Brand logo ",
+    sobreLegenda:"a real hello", sobreTitulo:"Nice to meet you, I'm <em>Nath</em>",
+    sobreP1:"I'm a UGC creator and aesthetic biomedical professional, and a mom too. I believe in beauty with intention: beauty that enhances who you are, without turning anyone into someone else.",
+    sobreP2:"I take care of every video from start to finish: planning the script, filming, editing and delivering everything ready for your brand. With my training, I explain products with confidence and without exaggeration, and that builds trust with the audience.",
+    destLegenda:"table favorites", destTitulo:"Featured <em>content</em>", assistir:"Watch: ",
+    trabLegenda:"pick a niche", trabTitulo:"Work by <em>niche</em>", todos:"All", filtrosAria:"Filter work by niche",
+    video:"Video", verVideo:"Watch video",
+    canvaLegenda:"a tech corner", canvaTitulo:"Tech <em>Canva</em>", canvaIntro:"A quick selection of my tech and Canva videos.",
+    canvaVideo:"Canva video", canvaCapa:"video 9:16",
+    servLegenda:"six ways we can work together", servTitulo:"How I <em>can help</em>",
+    numLegenda:"what I have delivered", numTitulo:"Numbers and <em>testimonials</em>", depSub:"What clients say",
+    contLegenda:"tell me your idea", contTitulo:"Let's create <em>together</em>",
+    lblNome:"Name", lblEmail:"Email", lblMsg:"Message", btnEnviar:"Send message",
+    erroForm:"Please fill in your name, a valid email and the message.",
+    okTitulo:"Message received!", okTexto:"Thank you so much. I will get back to you soon.", btnOutra:"Send another message",
+    zapMsg:"Hi, Nath! I saw your portfolio and I'd like to talk about a project.",
+    rodape:"Handmade, with intention.",
+    capTitulo:"Want my full <em>media kit</em>?", capTexto:"Leave your details and I will send it to you.", capBtn:"I want it",
+    erroCap:"Please enter your name and a valid email.", capOkTitulo:"All set!", capOkTexto:"Your media kit is on its way to your inbox.", fechar:"Close",
+    docTitulo:"Nathalia Moura | UGC Portfolio",
+    docDesc:"Portfolio of Nathalia Moura, UGC Creator for skincare, tech, hair, makeup, fashion and wellness. Scripts, video and editing for brands."
+  }
+};
+
+/* ===================================================================
+   MONTAGEM DA PÁGINA (não precisa mexer daqui para baixo)
+   =================================================================== */
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => document.querySelectorAll(s);
+const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const reduz = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const emailOk = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+
+let lang = "pt";
+try { const salvo = localStorage.getItem("idiomaPortfolio"); if (salvo === "en" || salvo === "pt") lang = salvo; } catch(e){}
+let primeira = true;                 /* só a primeira montagem usa a animação de entrada */
+let nichoAtivo = "todos";
+const t = (k) => T[lang][k];
+const L = (o) => o[lang];
+const rv = () => primeira ? " revela" : "";
+
+/* textos fixos marcados no HTML */
+function aplicaFixos(){
+  $$("[data-i18n]").forEach(el => el.textContent = t(el.dataset.i18n));
+  $$("[data-i18n-html]").forEach(el => el.innerHTML = t(el.dataset.i18nHtml));
+  $$("[data-i18n-aria]").forEach(el => el.setAttribute("aria-label", t(el.dataset.i18nAria)));
+}
+function fechaMenu(){
+  $("#menuNav").classList.remove("aberto");
+  $("#hamb").setAttribute("aria-expanded","false");
+  $("#hamb").setAttribute("aria-label", t("abrirMenu"));
+}
+
+function renderMenu(){
+  $("#menuLinks").innerHTML = MENU.map(([id, k]) => `<li><a href="#${id}">${esc(t(k))}</a></li>`).join("");
+}
+function renderMarcas(){
+  $("#listaMarcas").innerHTML = MARCAS.map(m => `<li class="logo-marca">${
+    m.logo ? `<img src="${esc(m.logo)}" alt="${esc(t("logoAlt") + m.nome)}" loading="lazy">` : `<span>${esc(m.nome)}</span>`
+  }</li>`).join("");
+}
+function renderChips(){
+  $("#listaChips").innerHTML = CHIPS.map(c => `<li>${esc(L(c))}</li>`).join("");
+}
+function renderPromessas(){
+  $("#listaPromessas").innerHTML = PROMESSAS.map(p => `<li><span class="marca" aria-hidden="true">✓</span><span>${esc(L(p))}</span></li>`).join("");
+}
+function renderDestaques(){
+  $("#gradeDestaques").innerHTML = DESTAQUES.map((d, i) => `
+  <!-- ONDE ENTRA O LINK DO VÍDEO: campo "link" do array DESTAQUES, no começo do script.
+       ONDE ENTRA A CAPA: campo "capa" do mesmo array (imagem vertical 9:16). -->
+  <a class="card-video${rv()}" href="${esc(d.link)}" target="_blank" rel="noopener" aria-label="${esc(t("assistir") + L(d.titulo))}">
+    <div class="reel g${i % 3}">
+      ${d.capa ? `<img src="${esc(d.capa)}" alt="${esc(L(d.titulo))}" loading="lazy">` : `<span class="rotulo-reel">${esc(t("canvaCapa"))}</span>`}
+      <span class="play" aria-hidden="true"></span>
+    </div>
+    <div class="card-corpo"><h3>${esc(L(d.titulo))}</h3><p>${esc(L(d.contexto))}</p></div>
+  </a>`).join("");
+}
+function renderFiltros(){
+  const botoes = [{ id: "todos", pt: T.pt.todos, en: T.en.todos }, ...NICHOS];
+  $("#filtros").innerHTML = botoes.map(n => `<button class="filtro" type="button" data-nicho="${n.id}" aria-pressed="${n.id === nichoAtivo}">${esc(L(n))}</button>`).join("");
+}
+function renderGaleria(){
+  const contagem = {};
+  const lista = TRABALHOS.filter(w => nichoAtivo === "todos" || w.nicho === nichoAtivo);
+  $("#galeria").innerHTML = lista.map((w, i) => {
+    const nicho = NICHOS.find(n => n.id === w.nicho) || { pt: w.nicho, en: w.nicho };
+    contagem[w.nicho] = (contagem[w.nicho] || 0) + 1;
+    const n = String(contagem[w.nicho]).padStart(2, "0");
+    const miolo = `
+      <div class="reel g${NICHOS.findIndex(x => x.id === w.nicho) % 3}">
+        ${w.capa ? `<img src="${esc(w.capa)}" alt="${esc(t("video") + " " + n + " " + L(nicho))}" loading="lazy">` : `<span class="rotulo-reel">${esc(t("canvaCapa"))}</span>`}
+        <span class="play" aria-hidden="true"></span>
+      </div>
+      <h3>${esc(w.marca)}</h3><small>${esc(L(nicho))} ${n}</small>`;
+    /* COMO TROCAR: preencha "link" e "capa" de cada trabalho no array TRABALHOS. */
+    return w.link
+      ? `<a class="trabalho" href="${esc(w.link)}" target="_blank" rel="noopener" aria-label="${esc(t("verVideo") + ": " + w.marca)}">${miolo}</a>`
+      : `<article class="trabalho">${miolo}</article>`;
+  }).join("");
+}
+function renderCanva(){
+  $("#gradeCanva").innerHTML = CANVA.map((c, i) => {
+    const n = String(i + 1).padStart(2, "0");
+    const miolo = `
+      <div class="reel g${i % 3}">
+        ${c.capa ? `<img src="${esc(c.capa)}" alt="${esc(t("canvaVideo") + " " + n)}" loading="lazy">` : `<span class="rotulo-reel">${esc(t("canvaCapa"))}</span>`}
+        <span class="play" aria-hidden="true"></span>
+      </div>
+      <div class="card-corpo"><h3>${esc(t("canvaVideo") + " " + n)}</h3></div>`;
+    return c.link
+      ? `<a class="card-video" href="${esc(c.link)}" target="_blank" rel="noopener">${miolo}</a>`
+      : `<div class="card-video">${miolo}</div>`;
+  }).join("");
+}
+function renderServicos(){
+  $("#gradeServicos").innerHTML = SERVICOS.map((s, i) => `
+  <article class="servico${rv()}"><div class="n">${String(i + 1).padStart(2, "0")}</div><h3>${esc(L(s.titulo))}</h3><p>${esc(L(s.texto))}</p></article>`).join("");
+  const itens = SERVICOS.map(s => `<span>${esc(L(s.titulo))}</span>`).join("");
+  $("#fitaTrilho").innerHTML = itens + itens;
+}
+function renderDepoimentos(){
+  $("#gradeDepoimentos").innerHTML = DEPOIMENTOS.map(d => `
+  <figure class="depoimento${rv()}"><blockquote>${esc(L(d.texto))}</blockquote><figcaption><strong>${esc(d.nome)}</strong><span>${esc(d.empresa)}</span></figcaption></figure>`).join("");
+}
+function renderContatos(){
+  const insta = CONTATO.instagram.replace("@","");
+  $("#linkZap").href = `https://wa.me/${CONTATO.whatsapp}?text=${encodeURIComponent(t("zapMsg"))}`;
+  $("#txtZap").textContent = CONTATO.whatsappTexto;
+  $("#linkEmail").href = `mailto:${CONTATO.email}`;
+  $("#txtEmail").textContent = CONTATO.email;
+  $("#linkInsta").href = `https://instagram.com/${insta}`;
+  $("#txtInsta").textContent = CONTATO.instagram;
+  $("#redesRodape").innerHTML = `
+  <li><a href="https://instagram.com/${insta}" target="_blank" rel="noopener">Instagram ${esc(CONTATO.instagram)}</a></li>
+  <li><a href="https://wa.me/${CONTATO.whatsapp}" target="_blank" rel="noopener">WhatsApp</a></li>
+  <li><a href="mailto:${esc(CONTATO.email)}">E-mail</a></li>
+  <!-- Para incluir TikTok, copie uma linha acima e troque o endereço. -->`;
+}
+
+/* troca de idioma */
+function aplicaIdioma(){
+  document.documentElement.lang = lang === "en" ? "en" : "pt-BR";
+  document.title = t("docTitulo");
+  const meta = document.querySelector('meta[name="description"]');
+  if (meta) meta.setAttribute("content", t("docDesc"));
+  $$(".idioma button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+  aplicaFixos();
+  fechaMenu();
+  renderMenu(); renderMarcas(); renderChips(); renderPromessas(); renderDestaques(); renderFiltros(); renderGaleria();
+  renderCanva(); renderServicos(); renderDepoimentos(); renderContatos();
+}
+$$(".idioma button").forEach(b => b.addEventListener("click", () => {
+  if (b.dataset.lang === lang) return;
+  lang = b.dataset.lang;
+  try { localStorage.setItem("idiomaPortfolio", lang); } catch(e){}
+  aplicaIdioma();
+}));
+
+/* menu sanduíche */
+const hamb = $("#hamb"), nav = $("#menuNav");
+hamb.addEventListener("click", () => {
+  const abre = !nav.classList.contains("aberto");
+  nav.classList.toggle("aberto", abre);
+  hamb.setAttribute("aria-expanded", String(abre));
+  hamb.setAttribute("aria-label", t(abre ? "fecharMenu" : "abrirMenu"));
+});
+nav.addEventListener("click", (e) => { if (e.target.closest("a")) fechaMenu(); });
+
+/* filtro de nichos */
+$("#filtros").addEventListener("click", (e) => {
+  const b = e.target.closest(".filtro"); if (!b) return;
+  nichoAtivo = b.dataset.nicho;
+  $$("#filtros .filtro").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  renderGaleria();
+});
+
+/* montagem inicial */
+$("#ano").textContent = new Date().getFullYear();
+aplicaIdioma();
+primeira = false;
+
+/* formulário de contato (confirmação na própria tela) */
+$("#formContato").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const n = $("#nome").value.trim(), em = $("#email").value.trim(), m = $("#msg").value.trim();
+  if (!n || !emailOk(em) || !m){ $("#erroForm").textContent = t("erroForm"); return; }
+  $("#erroForm").textContent = "";
+  /* Para receber as mensagens de verdade, conecte um serviço de formulário aqui (ex.: Formspree). */
+  $("#camposForm").style.display = "none";
+  const c = $("#confirma"); c.classList.add("ativa"); c.focus();
+});
+$("#novaMsg").addEventListener("click", () => {
+  $("#formContato").reset();
+  $("#camposForm").style.display = "";
+  $("#confirma").classList.remove("ativa");
+  $("#nome").focus();
+});
+
+/* animação de entrada ao rolar */
+const revelaObs = new IntersectionObserver((itens) => {
+  itens.forEach(i => { if (i.isIntersecting){ i.target.classList.add("visivel"); revelaObs.unobserve(i.target); } });
+}, { threshold: .12 });
+$$(".revela").forEach(el => { if (reduz) el.classList.add("visivel"); else revelaObs.observe(el); });
+
+/* contadores animados */
+function anima(el){
+  const alvo = Number(el.dataset.conta), pre = el.dataset.prefixo || "";
+  if (reduz){ el.textContent = pre + alvo; return; }
+  const dur = 1600, ini = performance.now();
+  (function passo(agora){
+    const p = Math.min((agora - ini) / dur, 1), v = Math.round(alvo * (1 - Math.pow(1 - p, 3)));
+    el.textContent = pre + v;
+    if (p < 1) requestAnimationFrame(passo);
+  })(ini);
+}
+const contaObs = new IntersectionObserver((itens) => {
+  itens.forEach(i => { if (i.isIntersecting){ anima(i.target); contaObs.unobserve(i.target); } });
+}, { threshold: .5 });
+$$("[data-conta]").forEach(el => contaObs.observe(el));
+
+/* card de captura: aparece após 7 segundos, uma vez por visita */
+const fundo = $("#fundoCaptura");
+let foco = null;
+function abreCaptura(){
+  try { if (sessionStorage.getItem("capturaVista")) return; sessionStorage.setItem("capturaVista","1"); } catch(e){}
+  foco = document.activeElement;
+  fundo.classList.add("aberto");
+  $("#capNome").focus();
+}
+function fechaCaptura(){
+  fundo.classList.remove("aberto");
+  if (foco && foco.focus) foco.focus();
+}
+setTimeout(abreCaptura, 7000);
+$("#fecharCaptura").addEventListener("click", fechaCaptura);
+fundo.addEventListener("click", (e) => { if (e.target === fundo) fechaCaptura(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && fundo.classList.contains("aberto")) fechaCaptura(); });
+$("#formCaptura").addEventListener("submit", (e) => {
+  e.preventDefault();
+  if (!$("#capNome").value.trim() || !emailOk($("#capEmail").value.trim())){ $("#erroCap").textContent = t("erroCap"); return; }
+  /* Para enviar o mídia kit de verdade, conecte um serviço de e-mail ou formulário aqui. */
+  $("#capturaForm").style.display = "none";
+  $("#capturaOk").classList.add("ativa");
+  setTimeout(fechaCaptura, 2600);
+});
+</script>
+</body>
+</html>
